@@ -44,19 +44,21 @@
     }
     .status-bar {
       position: absolute; top: 0; left: 0; right: 0; height: max(44px, var(--sat));
-      padding: 10px 20px 0; display: flex; align-items: center; justify-content: space-between;
-      font-size: 13px; font-weight: 600; z-index: 80; cursor: pointer;
+      padding: 10px 20px 0; display: grid; grid-template-columns: 1fr auto 1fr;
+      align-items: center; font-size: 12px; font-weight: 600; z-index: 80; cursor: pointer;
     }
+    .status-left { text-align: left; }
+    .status-center { text-align: center; opacity: .92; }
+    .status-right { text-align: right; }
     .home {
       position: relative; width: 100%; height: 100%;
-      padding: calc(max(56px, var(--sat)) + 12px) 20px calc(max(112px, var(--sab)) + 16px);
+      padding: calc(max(56px, var(--sat)) + 12px) 20px calc(max(122px, var(--sab)) + 16px);
       display: flex; flex-direction: column; gap: 18px;
     }
     .widget {
       background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border); border-radius: 24px; padding: 16px 18px;
+      border: 1px solid var(--glass-border); border-radius: 24px; padding: 18px;
     }
-    /* iOS 27風 時計バリエーション */
     .clock-big {
       font-size: 64px; font-weight: 600; letter-spacing: -2px; line-height: 1; text-align: center;
       transition: transform .25s ease, letter-spacing .25s ease;
@@ -64,7 +66,6 @@
     .clock-big.tall { transform: scaleY(1.26) scaleX(0.94); font-weight: 800; letter-spacing: -3px; }
     .clock-big.wide { transform: scaleX(1.12); font-weight: 300; letter-spacing: 3px; }
     .date-sub { font-size: 15px; font-weight: 500; opacity: .92; text-align: center; margin-top: 10px; }
-
     .app-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 12px; }
     .app-icon {
       display: flex; flex-direction: column; align-items: center; gap: 6px;
@@ -80,17 +81,28 @@
     .icon-svg-wrap svg { width: 100%; height: 100%; display: block; }
     .app-icon span { font-size: 11px; text-shadow: 0 1px 4px rgba(0,0,0,.65); }
     .dock {
-      position: absolute; left: 16px; right: 16px; bottom: max(12px, var(--sab));
-      height: 82px; border-radius: 30px; background: rgba(255,255,255,.18);
+      position: absolute; left: 16px; right: 16px; bottom: calc(max(44px, var(--sab)) + 10px);
+      height: 78px; border-radius: 30px; background: rgba(255,255,255,.18);
       backdrop-filter: blur(22px); border: 1px solid var(--glass-border);
       display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; padding: 0 8px; z-index: 20;
     }
-
-    /* ロック画面 */
+    .galaxy-nav {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      height: max(42px, var(--sab)); padding: 0 36px;
+      display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; justify-items: center;
+      background: rgba(5, 7, 13, 0.72); backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(255,255,255,.08); z-index: 95;
+    }
+    .nav-btn {
+      width: 56px; height: 34px; border: 0; background: transparent; color: rgba(255,255,255,.92);
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .nav-btn:active { transform: scale(0.86); }
+    .nav-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; }
     .lock-screen {
       position: absolute; inset: 0; z-index: 65;
       display: flex; flex-direction: column; justify-content: space-between;
-      padding: calc(max(68px, var(--sat)) + 12px) 22px calc(max(36px, var(--sab)) + 14px);
+      padding: calc(max(68px, var(--sat)) + 12px) 22px calc(max(56px, var(--sab)) + 16px);
       background: var(--wall-1);
       transition: transform .35s cubic-bezier(.22,1,.36,1), opacity .25s ease;
       touch-action: none;
@@ -104,7 +116,7 @@
     .lock-top { text-align: center; }
     .lock-pill {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 12px; border-radius: 999px; font-size: 12px;
+      padding: 5px 14px; border-radius: 999px; font-size: 12px;
       background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.18); margin-bottom: 10px;
     }
     .notif-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 22px; max-height: 200px; overflow-y: auto; text-align: left; }
@@ -114,23 +126,21 @@
     }
     .notif-card strong { display: block; font-size: 12px; opacity: .85; margin-bottom: 2px; }
     .lock-bottom { display: flex; flex-direction: column; gap: 14px; align-items: center; }
-    .lock-actions { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0 8px; }
+    .lock-actions { width: 100%; display: grid; grid-template-columns: 50px 1fr 50px; align-items: center; }
     .circle-btn {
       width: 50px; height: 50px; border-radius: 50%; border: 0;
       background: rgba(255,255,255,.22); color: #fff; font-size: 19px; cursor: pointer;
     }
     .circle-btn.active { background: #fff; color: #0b0f19; }
-    .unlock-hint { font-size: 13px; opacity: .95; background: none; border: 0; color: #fff; cursor: pointer; }
-
-    /* パスコード */
+    .unlock-hint { font-size: 13px; opacity: .95; background: none; border: 0; color: #fff; cursor: pointer; text-align: center; }
     .passcode-screen {
       position: absolute; inset: 0; z-index: 75; display: none; flex-direction: column;
       align-items: center; justify-content: space-between;
-      padding: calc(max(86px, var(--sat)) + 16px) 28px calc(max(44px, var(--sab)) + 20px);
-      background: rgba(7,10,19,.9); backdrop-filter: blur(32px);
+      padding: calc(max(86px, var(--sat)) + 16px) 28px calc(max(56px, var(--sab)) + 20px);
+      background: rgba(7,10,19,.92); backdrop-filter: blur(32px);
     }
     .passcode-screen.open { display: flex; }
-    .dots { display: flex; gap: 16px; margin-top: 18px; }
+    .dots { display: flex; gap: 16px; margin-top: 18px; justify-content: center; }
     .dot { width: 14px; height: 14px; border-radius: 50%; border: 1.8px solid #fff; }
     .dot.filled { background: #fff; }
     .shake { animation: shake .28s ease; }
@@ -141,33 +151,28 @@
       background: rgba(255,255,255,.16); color: #fff; cursor: pointer;
       display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 28px;
     }
-    .key small { font-size: 9px; letter-spacing: 1.5px; opacity: .75; }
-
-    /* アプリ画面 */
     .app-window { position: absolute; inset: 0; background: #0f121b; z-index: 35; display: none; flex-direction: column; }
     .app-window.open { display: flex; }
     .app-header {
       padding: calc(max(44px, var(--sat)) + 6px) 16px 12px;
-      display: flex; align-items: center; justify-content: space-between;
+      display: grid; grid-template-columns: 72px 1fr 72px; align-items: center;
       background: rgba(20,24,36,.95); border-bottom: 1px solid rgba(255,255,255,.08);
     }
-    .app-header h2 { margin: 0; font-size: 17px; }
-    .app-body { flex: 1; overflow-y: auto; padding: 16px; padding-bottom: calc(max(48px, var(--sab)) + 16px); }
-
-    /* 設定 */
+    .app-header h2 { margin: 0; font-size: 17px; text-align: center; }
+    .app-body { flex: 1; overflow-y: auto; padding: 16px; padding-bottom: calc(max(58px, var(--sab)) + 16px); }
     .settings-group { background: #181c29; border-radius: 14px; overflow: hidden; margin-bottom: 16px; border: 1px solid rgba(255,255,255,.06); }
     .settings-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 13px 14px; border-bottom: 1px solid rgba(255,255,255,.07); font-size: 14px;
     }
     .settings-row:last-child { border-bottom: 0; }
-    .settings-label { opacity: .78; }
+    .settings-label { opacity: .82; }
     .badge-conn { color: #30d158; font-size: 12px; font-weight: 600; }
     .input-inline {
       background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
-      color: #fff; border-radius: 8px; padding: 6px 10px; font-size: 14px; width: 170px; text-align: right;
+      color: #fff; border-radius: 8px; padding: 7px 10px; font-size: 14px; width: 168px; text-align: right;
     }
-    .seg { display: flex; gap: 5px; flex-wrap: wrap; }
+    .seg { display: flex; gap: 5px; }
     .seg button {
       border: 0; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 600;
       background: rgba(255,255,255,.12); color: #fff; cursor: pointer;
@@ -191,54 +196,115 @@
       border-radius: 50%; background: #fff; transition: transform .2s;
     }
     .switch.on::after { transform: translateX(18px); }
-
-    /* iPhone風 丸っこい権限ポップアップ（白背景・黒文字・許可/拒否） */
     .perm-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 140;
       display: none; align-items: center; justify-content: center; padding: 28px;
     }
     .perm-backdrop.open { display: flex; }
     .perm-dialog {
-      width: 276px; border-radius: 26px; background: rgba(252,252,254,.96); color: #000;
+      width: 276px; border-radius: 26px; background: rgba(252,252,254,.98); color: #000;
       text-align: center; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.45);
     }
     .perm-content { padding: 20px 18px 16px; }
     .perm-title { font-size: 16px; font-weight: 700; color: #000; margin: 0 0 6px; }
     .perm-msg { font-size: 13px; color: #000; opacity: .82; line-height: 1.45; margin: 0; }
     .perm-actions { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(0,0,0,.14); }
-    .perm-btn {
-      border: 0; background: transparent; color: #000; font-size: 15px; padding: 13px 8px; cursor: pointer;
-    }
+    .perm-btn { border: 0; background: transparent; color: #000; font-size: 15px; padding: 13px 8px; cursor: pointer; }
     .perm-btn.deny { border-right: 1px solid rgba(0,0,0,.14); font-weight: 500; }
     .perm-btn.allow { font-weight: 700; }
-    .perm-btn:active { background: rgba(0,0,0,.08); }
-
-    /* カメラ・写真・電卓 */
-    .btn { border: 0; border-radius: 999px; padding: 10px 16px; font-size: 13px; font-weight: 600; color: #fff; background: #0a84ff; cursor: pointer; }
+    .btn { border: 0; border-radius: 999px; padding: 9px 14px; font-size: 13px; font-weight: 600; color: #fff; background: #0a84ff; cursor: pointer; }
     .btn.ghost { background: rgba(255,255,255,.16); }
     .btn.danger { background: #ff453a; }
     .cam-wrap { position: relative; width: 100%; aspect-ratio: 3/4; border-radius: 24px; overflow: hidden; background: #000; }
     video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
-    .face-reticle { position: absolute; inset: 14% 18%; border: 2.5px dashed rgba(255,255,255,.75); border-radius: 46%; pointer-events: none; }
-    .face-reticle.ok { border-color: #30d158; box-shadow: 0 0 24px rgba(48,209,88,.45); }
-    .cam-controls { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
-    .shutter { width: 66px; height: 66px; border-radius: 50%; border: 4px solid #fff; background: rgba(255,255,255,.25); cursor: pointer; }
+    .rec-badge {
+      position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+      background: #ff3b30; color: #fff; font-size: 12px; font-weight: 700;
+      padding: 4px 12px; border-radius: 999px; display: none;
+    }
+    .rec-badge.on { display: block; }
+    .cam-controls { display: grid; grid-template-columns: 1fr 72px 1fr; align-items: center; justify-items: center; margin-top: 14px; }
+    .shutter { width: 68px; height: 68px; border-radius: 50%; border: 4px solid #fff; background: rgba(255,255,255,.25); cursor: pointer; }
+    .shutter.recording { background: #ff3b30; border-radius: 20px; }
     .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-    .photo-thumb { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; cursor: pointer; }
-    .viewer { position: fixed; inset: 0; background: rgba(0,0,0,.94); z-index: 110; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 20px; }
+    .media-tile { position: relative; width: 100%; aspect-ratio: 1; border-radius: 6px; overflow: hidden; cursor: pointer; background: #1a1e2b; }
+    .media-tile img, .media-tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .media-tag { position: absolute; right: 5px; bottom: 5px; background: rgba(0,0,0,.65); font-size: 10px; padding: 2px 5px; border-radius: 4px; }
+    .viewer { position: fixed; inset: 0; background: rgba(0,0,0,.95); z-index: 110; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 20px; }
     .viewer.open { display: flex; }
-    .viewer img { max-width: 100%; max-height: 70dvh; border-radius: 14px; }
+    .viewer-stage img, .viewer-stage video { max-width: 100%; max-height: 68dvh; border-radius: 14px; }
     .calc-display { text-align: right; font-size: 48px; font-weight: 300; padding: 18px 8px; overflow-x: auto; }
     .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
     .calc-btn { height: 66px; border-radius: 999px; border: 0; font-size: 24px; color: #fff; background: #2b3040; cursor: pointer; }
     .calc-btn.op { background: #ff9f0a; font-weight: 600; }
     .calc-btn.fn { background: #52586b; color: #0b0f19; font-weight: 600; }
+    .party-stage {
+      position: relative; width: 100%; height: 100%; overflow: hidden;
+      background: #05060b; transition: background .18s ease-out;
+    }
+    .party-stage.lit {
+      background: radial-gradient(circle at 50% 25%, #fff3b055, transparent 55%),
+                  linear-gradient(160deg, #ff375f 0%, #ff9f0a 52%, #5e5ce6 100%);
+    }
+    .gift-layer {
+      position: absolute; inset: 0; z-index: 30; display: grid; place-items: center;
+      background: rgba(4, 5, 10, 0.92); transition: opacity .35s ease;
+    }
+    .gift-layer.done { opacity: 0; pointer-events: none; }
+    .gift-box { position: relative; width: 120px; height: 104px; }
+    .gift-body {
+      position: absolute; left: 8px; right: 8px; bottom: 0; height: 78px;
+      border-radius: 12px; background: linear-gradient(180deg, #ff3b30, #b81d13);
+      box-shadow: 0 14px 36px rgba(0,0,0,.65);
+    }
+    .gift-body::before {
+      content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 20px;
+      transform: translateX(-50%); background: #ffd60a;
+    }
+    .gift-lid {
+      position: absolute; left: 0; right: 0; top: 0; height: 32px;
+      border-radius: 10px; background: linear-gradient(180deg, #ff5e54, #d9261c);
+      transform-origin: left bottom; transition: transform .55s cubic-bezier(.22,1,.36,1);
+    }
+    .gift-lid::before {
+      content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 20px;
+      transform: translateX(-50%); background: #ffe66d;
+    }
+    .gift-box.open .gift-lid { transform: translateY(-34px) rotate(-36deg); }
+    .party-flash {
+      position: absolute; inset: 0; z-index: 45; pointer-events: none;
+      background: #fff; opacity: 0; transition: opacity .38s ease-out;
+    }
+    .party-flash.burst { opacity: 0.95; }
+    @keyframes partyScroll {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+    /* ペイント */
+    .paint-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .swatch { width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+    .swatch.active { border-color: #fff; transform: scale(1.12); }
+    .paint-canvas { width: 100%; height: 420px; border-radius: 18px; background: #fff; touch-action: none; display: block; }
+    /* ブロックブラスト風 */
+    .bb-hud { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 14px; font-weight: 700; }
+    .bb-board {
+      display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px;
+      background: #141926; padding: 6px; border-radius: 16px; border: 1px solid rgba(255,255,255,.12);
+    }
+    .bb-cell { aspect-ratio: 1; border-radius: 5px; background: #22293b; transition: background .12s; }
+    .bb-tray { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .bb-piece {
+      min-height: 82px; border-radius: 14px; background: #181e2e; border: 2px solid transparent;
+      display: grid; place-items: center; padding: 8px; cursor: pointer;
+    }
+    .bb-piece.selected { border-color: #ffd60a; background: #242d44; }
+    .bb-piece.used { opacity: 0; pointer-events: none; }
+    .bb-mini { display: grid; gap: 2px; }
+    .bb-mini div { width: 13px; height: 13px; border-radius: 2px; }
     .torch-layer { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 60; transition: opacity .25s; }
     .torch-layer.on { opacity: .75; }
-    .toast { position: fixed; left: 50%; bottom: calc(max(48px, var(--sab)) + 20px); transform: translateX(-50%); background: rgba(28,32,46,.95); border: 1px solid rgba(255,255,255,.2); padding: 9px 16px; border-radius: 999px; font-size: 12px; z-index: 130; display: none; }
+    .toast { position: fixed; left: 50%; bottom: calc(max(58px, var(--sab)) + 16px); transform: translateX(-50%); background: rgba(28,32,46,.95); border: 1px solid rgba(255,255,255,.2); padding: 9px 16px; border-radius: 999px; font-size: 12px; z-index: 130; display: none; }
     .toast.show { display: block; }
-    .home-bar-wrap { position: absolute; left: 0; right: 0; bottom: 0; height: max(28px, var(--sab)); display: grid; place-items: center; z-index: 90; cursor: pointer; }
-    .home-bar { width: 132px; height: 5px; border-radius: 999px; background: rgba(255,255,255,.85); }
   </style>
 </head>
 <body>
@@ -250,6 +316,9 @@
       <linearGradient id="calcBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3c404b"/><stop offset="100%" stop-color="#17191f"/></linearGradient>
       <linearGradient id="setBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8e8e93"/><stop offset="100%" stop-color="#3a3a3c"/></linearGradient>
       <linearGradient id="lockBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6e67f5"/><stop offset="100%" stop-color="#3b267a"/></linearGradient>
+      <linearGradient id="partyBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff375f"/><stop offset="50%" stop-color="#ff9f0a"/><stop offset="100%" stop-color="#bf5af2"/></linearGradient>
+      <linearGradient id="paintBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#30d158"/><stop offset="100%" stop-color="#0a84ff"/></linearGradient>
+      <linearGradient id="blastBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffd60a"/><stop offset="100%" stop-color="#ff2d55"/></linearGradient>
     </defs>
     <symbol id="icon-camera" viewBox="0 0 120 120">
       <rect width="120" height="120" fill="url(#camBody)"/><rect x="18" y="34" width="84" height="58" rx="14" fill="#d9dde6"/>
@@ -276,6 +345,25 @@
       <circle cx="60" cy="60" r="28" fill="none" stroke="#fff" stroke-width="12" stroke-dasharray="12 10"/>
       <circle cx="60" cy="60" r="12" fill="#5a5a5e"/><rect width="120" height="120" fill="url(#gloss)"/>
     </symbol>
+    <symbol id="icon-party" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="url(#partyBg)"/>
+      <polygon points="28,92 48,32 88,72" fill="#fff3b0"/>
+      <circle cx="78" cy="36" r="7" fill="#ff2d55"/><circle cx="94" cy="54" r="5" fill="#30d158"/><circle cx="62" cy="24" r="5" fill="#5ac8fa"/>
+      <rect width="120" height="120" fill="url(#gloss)"/>
+    </symbol>
+    <symbol id="icon-paint" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="url(#paintBg)"/>
+      <path d="M84 26 L94 36 L52 78 L36 84 L42 68 Z" fill="#fff"/>
+      <rect width="120" height="120" fill="url(#gloss)"/>
+    </symbol>
+    <symbol id="icon-blast" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="url(#blastBg)"/>
+      <rect x="24" y="24" width="32" height="32" rx="7" fill="#fff"/>
+      <rect x="64" y="24" width="32" height="32" rx="7" fill="#30d158"/>
+      <rect x="24" y="64" width="32" height="32" rx="7" fill="#0a84ff"/>
+      <rect x="64" y="64" width="32" height="32" rx="7" fill="#ffd60a"/>
+      <rect width="120" height="120" fill="url(#gloss)"/>
+    </symbol>
     <symbol id="icon-lock" viewBox="0 0 120 120">
       <rect width="120" height="120" fill="url(#lockBg)"/>
       <path d="M40 56V42a20 20 0 0 1 40 0v14" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
@@ -286,14 +374,14 @@
   <div class="os-shell" id="osShell">
     <div class="torch-layer" id="torchLayer"></div>
     <div class="status-bar" onclick="lockDevice()">
-      <span id="statusTime">12:43</span>
-      <span>SOUGOOS 26.8.9 · 5G</span>
+      <span class="status-left" id="statusTime">13:00</span>
+      <span class="status-center">SOUGOOS 26.8.9</span>
+      <span class="status-right">5G</span>
     </div>
 
-    <!-- ホーム画面 -->
     <main class="home">
       <section class="widget">
-        <div class="clock-big" id="homeTime">12:43</div>
+        <div class="clock-big" id="homeTime">13:00</div>
         <div class="date-sub" id="homeDate">12月25日 金曜日</div>
       </section>
       <section class="app-grid">
@@ -301,6 +389,9 @@
         <button class="app-icon" onclick="openApp('photos')"><div class="icon-svg-wrap"><svg><use href="#icon-photos"/></svg></div><span>写真</span></button>
         <button class="app-icon" onclick="openApp('calc')"><div class="icon-svg-wrap"><svg><use href="#icon-calc"/></svg></div><span>電卓</span></button>
         <button class="app-icon" onclick="openApp('settings')"><div class="icon-svg-wrap"><svg><use href="#icon-settings"/></svg></div><span>設定</span></button>
+        <button class="app-icon" onclick="openApp('party')"><div class="icon-svg-wrap"><svg><use href="#icon-party"/></svg></div><span>パーティー</span></button>
+        <button class="app-icon" onclick="openApp('paint')"><div class="icon-svg-wrap"><svg><use href="#icon-paint"/></svg></div><span>ペイント</span></button>
+        <button class="app-icon" onclick="openApp('blast')"><div class="icon-svg-wrap"><svg><use href="#icon-blast"/></svg></div><span>ブラスト</span></button>
       </section>
     </main>
 
@@ -311,64 +402,141 @@
       <button class="app-icon" onclick="lockDevice()"><div class="icon-svg-wrap"><svg><use href="#icon-lock"/></svg></div></button>
     </nav>
 
-    <!-- カメラ -->
     <section class="app-window" id="app-camera">
-      <div class="app-header"><h2>カメラ / FaceID</h2><button class="btn ghost" onclick="closeApps()">閉じる</button></div>
+      <div class="app-header">
+        <button class="btn ghost" onclick="closeApps()">戻る</button>
+        <h2>カメラ</h2>
+        <span style="text-align:right;font-size:12px;opacity:.75;" id="camModeLabel">写真</span>
+      </div>
       <div class="app-body">
-        <div class="cam-wrap"><video id="video" autoplay playsinline muted></video><div class="face-reticle" id="reticle"></div></div>
-        <p id="faceStatus" style="text-align:center;font-size:13px;margin:10px 0 0;opacity:.88;">待機中</p>
+        <div class="cam-wrap">
+          <video id="video" autoplay playsinline muted></video>
+          <div class="rec-badge" id="recBadge">● REC <span id="recTimer">00:00</span></div>
+        </div>
+        <p id="camStatus" style="text-align:center;font-size:13px;margin:10px 0 0;opacity:.88;">待機中</p>
         <div class="cam-controls">
-          <button class="shutter" onclick="takePhoto()"></button>
-          <button class="btn ghost" onclick="enrollFace()">顔を登録</button>
-          <button class="btn" onclick="verifyFace(true)">顔認証テスト</button>
+          <button class="btn ghost" id="modeToggleBtn" onclick="toggleCamMode()">動画モード</button>
+          <button class="shutter" id="shutterBtn" onclick="handleShutter()"></button>
+          <button class="btn ghost" onclick="switchFacing()">反転</button>
         </div>
       </div>
     </section>
 
-    <!-- 写真 -->
     <section class="app-window" id="app-photos">
-      <div class="app-header"><h2>写真</h2><button class="btn ghost" onclick="closeApps()">閉じる</button></div>
+      <div class="app-header">
+        <button class="btn ghost" onclick="closeApps()">戻る</button>
+        <h2>写真</h2>
+        <span></span>
+      </div>
       <div class="app-body"><div class="photo-grid" id="photoGrid"></div></div>
     </section>
 
-    <!-- 電卓 -->
     <section class="app-window" id="app-calc">
-      <div class="app-header"><h2>電卓</h2><button class="btn ghost" onclick="closeApps()">閉じる</button></div>
+      <div class="app-header">
+        <button class="btn ghost" onclick="closeApps()">戻る</button>
+        <h2>電卓</h2>
+        <span></span>
+      </div>
       <div class="app-body"><div class="calc-display" id="calcDisp">0</div><div class="calc-grid" id="calcGrid"></div></div>
     </section>
 
-    <!-- 設定 -->
+    <section class="app-window" id="app-paint">
+      <div class="app-header">
+        <button class="btn ghost" onclick="closeApps()">戻る</button>
+        <h2>ペイント</h2>
+        <button class="btn" onclick="savePaintToBcamera()">保存</button>
+      </div>
+      <div class="app-body">
+        <div class="paint-bar">
+          <div style="display:flex;gap:6px;" id="paintSwatches"></div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn ghost" id="eraserBtn" onclick="toggleEraser()">消しゴム</button>
+            <button class="btn danger" onclick="clearPaint()">消去</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12px;">
+          <span>太さ</span>
+          <input type="range" id="paintSize" min="2" max="24" value="6" style="flex:1;" />
+        </div>
+        <canvas class="paint-canvas" id="paintCanvas" width="343" height="420"></canvas>
+      </div>
+    </section>
+
+    <section class="app-window" id="app-blast">
+      <div class="app-header">
+        <button class="btn ghost" onclick="closeApps()">戻る</button>
+        <h2>ブロックブラスト</h2>
+        <button class="btn ghost" onclick="initBlast()">リセット</button>
+      </div>
+      <div class="app-body">
+        <div class="bb-hud">
+          <span>SCORE: <span id="bbScore">0</span></span>
+          <span>BEST: <span id="bbBest">0</span></span>
+        </div>
+        <div class="bb-board" id="bbBoard"></div>
+        <div class="bb-tray" id="bbTray"></div>
+        <p id="bbMsg" style="text-align:center;font-size:13px;margin-top:12px;opacity:.85;">下のブロックを選んで盤面をタップで配置</p>
+      </div>
+    </section>
+
+    <section class="app-window" id="app-party">
+      <div class="app-header">
+        <button class="btn ghost" onclick="closeApps()">戻る</button>
+        <h2>パーティー</h2>
+        <button class="btn ghost" onclick="togglePartyScroll()">一時停止</button>
+      </div>
+      <div class="app-body" style="padding:0;position:relative;overflow:hidden;">
+        <div class="party-stage" id="partyStage">
+          <div class="party-marquee" id="partyMarquee" style="display:flex;flex-direction:column;gap:22px;padding:24px 12px;animation:partyScroll 9s linear infinite;animation-play-state:paused;">
+            <div class="party-track" style="font-size:26px;font-weight:800;line-height:1.5;text-align:center;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.45);">
+              諫早へやってまいりました。あけましておめでとうございます<br>
+              諫早へやってまいりました。あけましておめでとうございます<br>
+              諫早へやってまいりました。あけましておめでとうございます<br>
+              諫早へやってまいりました。あけましておめでとうございます
+            </div>
+            <div class="party-track" aria-hidden="true" style="font-size:26px;font-weight:800;line-height:1.5;text-align:center;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.45);">
+              諫早へやってまいりました。あけましておめでとうございます<br>
+              諫早へやってまいりました。あけましておめでとうございます<br>
+              諫早へやってまいりました。あけましておめでとうございます<br>
+              諫早へやってまいりました。あけましておめでとうございます
+            </div>
+          </div>
+          <div class="gift-layer" id="giftLayer">
+            <div class="gift-box" id="giftBox"><div class="gift-lid"></div><div class="gift-body"></div></div>
+          </div>
+          <div class="perm-backdrop" id="partyPopup" style="position:absolute;z-index:40;background:rgba(0,0,0,.78);">
+            <div class="perm-dialog">
+              <div class="perm-content"><p class="perm-title">あけましておめでとう</p><p class="perm-msg">諫早にやってまいりました</p></div>
+              <div class="perm-actions" style="grid-template-columns:1fr;"><button class="perm-btn allow" onclick="closePartyPopup()">了解</button></div>
+            </div>
+          </div>
+          <div class="party-flash" id="partyFlash"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="app-window" id="app-settings">
       <div class="app-header">
+        <button class="btn ghost" id="settingsBackBtn" onclick="handleSettingsBack()">戻る</button>
         <h2 id="settingsTitle">設定</h2>
-        <button class="btn ghost" id="settingsBackBtn" onclick="closeApps()">閉じる</button>
+        <span></span>
       </div>
       <div class="app-body" id="settingsMain">
         <div class="settings-group">
-          <div class="settings-row" onclick="showToast('インターネット設定は固定されています（接続中）')">
-            <span>Wi-Fi（自宅光_5G）</span><span class="badge-conn">接続中</span>
-          </div>
-          <div class="settings-row" onclick="showToast('モバイル通信は接続中です（変更不可）')">
-            <span>モバイル通信</span><span class="badge-conn">5G 接続中</span>
-          </div>
+          <div class="settings-row" onclick="showToast('インターネット設定は変更できません（接続中）')"><span>Wi-Fi（自宅光_5G）</span><span class="badge-conn">接続中</span></div>
+          <div class="settings-row" onclick="showToast('モバイル通信は接続中です（変更不可）')"><span>モバイル通信</span><span class="badge-conn">5G 接続中</span></div>
         </div>
-
         <div class="settings-group">
           <div class="settings-row"><span class="settings-label">機種</span><span>iPhone 12 mini</span></div>
           <div class="settings-row"><span class="settings-label">OS</span><span>SOUGOOS 26.8.9</span></div>
-          <div class="settings-row">
-            <span class="settings-label">デバイス名</span>
-            <input class="input-inline" id="deviceNameInput" maxlength="28" oninput="saveDeviceName()" />
-          </div>
+          <div class="settings-row"><span class="settings-label">デバイス名</span><input class="input-inline" id="deviceNameInput" maxlength="28" oninput="saveDeviceName()" /></div>
         </div>
-
         <div class="settings-group">
           <div class="settings-row"><span class="settings-label">ホーム画面の壁紙</span></div>
           <div class="wall-row" id="homeWallRow"></div>
           <div class="settings-row" style="border-top:1px solid rgba(255,255,255,.07);"><span class="settings-label">ロック画面の壁紙</span></div>
           <div class="wall-row" id="lockWallRow"></div>
         </div>
-
         <div class="settings-group">
           <div class="settings-row">
             <span class="settings-label">ロック画面の時刻（iOS 27風）</span>
@@ -379,44 +547,43 @@
             </div>
           </div>
         </div>
-
+        <div class="settings-group">
+          <div class="settings-row" onclick="openPasscodeSettings()"><span class="settings-label">パスコード</span><span id="pinSummary">なし ›</span></div>
+        </div>
+        <div class="settings-group">
+          <div class="app-list-item" onclick="openAppSettingsList()"><span><strong>アプリ</strong></span><span>›</span></div>
+        </div>
+        <div class="settings-group">
+          <div class="settings-row"><span class="settings-label">データ書き出し</span><button class="btn" onclick="exportKdata()">.kdata をDL</button></div>
+          <div class="settings-row">
+            <span class="settings-label">データ復元</span>
+            <button class="btn ghost" onclick="document.getElementById('kdataInput').click()">.kdata を読込</button>
+            <input type="file" id="kdataInput" accept=".kdata,application/json" style="display:none;" onchange="importKdata(event)" />
+          </div>
+        </div>
+        <button class="btn ghost" style="width:100%;" onclick="lockDevice()">ロック画面を表示</button>
+      </div>
+      <div class="app-body" id="settingsPinPanel" style="display:none;">
         <div class="settings-group">
           <div class="settings-row">
-            <span class="settings-label">パスコード</span>
+            <span class="settings-label">パスコードの種類</span>
             <div class="seg">
               <button data-pin="0" onclick="setPinMode(0)">なし</button>
               <button data-pin="4" onclick="setPinMode(4)">4桁</button>
               <button data-pin="6" onclick="setPinMode(6)">6桁</button>
             </div>
           </div>
-          <div class="settings-row">
-            <span class="settings-label">新しいパスコード</span>
-            <input class="input-inline" id="newPinInput" type="password" inputmode="numeric" placeholder="4桁または6桁" />
-          </div>
-          <div class="settings-row">
-            <span class="settings-label">パスコード保存</span>
-            <button class="btn" onclick="updatePin()">更新</button>
-          </div>
+          <div class="settings-row"><span class="settings-label">パスコード入力</span><input class="input-inline" id="newPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="4桁または6桁" /></div>
+          <div class="settings-row"><span class="settings-label">現在の状態</span><button class="btn" onclick="saveNewPin()">パスコードを設定</button></div>
         </div>
-
-        <div class="settings-group">
-          <div class="app-list-item" onclick="openAppSettingsList()">
-            <span><strong>アプリ</strong>（全アプリ一覧・個別設定）</span>
-            <span>›</span>
-          </div>
-        </div>
-
-        <button class="btn ghost" style="width:100%;" onclick="lockDevice()">ロック画面を表示</button>
       </div>
-
       <div class="app-body" id="settingsAppsPanel" style="display:none;"></div>
     </section>
 
-    <!-- ロック画面 -->
     <section class="lock-screen" id="lockScreen">
       <div class="lock-top">
         <div class="lock-pill">🔒 <span id="lockDeviceLabel">iPhone 12 mini</span></div>
-        <div class="clock-big" id="lockTime">12:43</div>
+        <div class="clock-big" id="lockTime">13:00</div>
         <div class="date-sub" id="lockDate">12月25日 金曜日</div>
         <div class="notif-stack">
           <div class="notif-card"><strong>SOUGOOS 26.8.9</strong><span id="lockUnlockGuide">下から上へスワイプして開く</span></div>
@@ -427,45 +594,45 @@
         <div class="lock-actions">
           <button class="circle-btn" id="torchBtn" onclick="toggleTorch()">🔦</button>
           <button class="unlock-hint" id="lockActionBtn" onclick="handleLockUnlock()">上にスワイプして解除</button>
-          <button class="circle-btn" onclick="unlockByFace()">📷</button>
+          <button class="circle-btn" onclick="unlockToCamera()">📷</button>
         </div>
-        <div class="home-bar" onclick="handleLockUnlock()" style="cursor:pointer;"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;width:100%;max-width:260px;align-items:center;justify-items:center;opacity:.92;">
+          <button class="nav-btn" onclick="handleLockUnlock()" aria-label="戻る"><svg viewBox="0 0 24 24"><polygon points="17,5 7,12 17,19"/></svg></button>
+          <button class="nav-btn" onclick="handleLockUnlock()" aria-label="ホーム"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
+          <button class="nav-btn" onclick="handleLockUnlock()" aria-label="解除"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/></svg></button>
+        </div>
       </div>
     </section>
 
-    <!-- パスコード -->
     <section class="passcode-screen" id="passcodeScreen">
-      <div style="text-align:center;">
-        <div id="passTitle" style="font-size:17px;font-weight:600;">パスコードを入力</div>
-        <div class="dots" id="passDots"></div>
-      </div>
+      <div style="text-align:center;"><div id="passTitle" style="font-size:17px;font-weight:600;">パスコードを入力</div><div class="dots" id="passDots"></div></div>
       <div class="keypad" id="keypad"></div>
       <button class="btn ghost" onclick="closePasscode()">キャンセル</button>
     </section>
 
-    <!-- iPhone風 権限ポップアップ（丸っこい白背景・黒文字・許可/拒否） -->
     <div class="perm-backdrop" id="permBackdrop">
       <div class="perm-dialog">
-        <div class="perm-content">
-          <p class="perm-title" id="permTitle">“カメラ”へのアクセスを求めています</p>
-          <p class="perm-msg" id="permMsg">顔認証と写真撮影のためにカメラを使用します。</p>
-        </div>
-        <div class="perm-actions">
-          <button class="perm-btn deny" id="permDeny">拒否</button>
-          <button class="perm-btn allow" id="permAllow">許可</button>
-        </div>
+        <div class="perm-content"><p class="perm-title" id="permTitle">“カメラ”へのアクセスを求めています</p><p class="perm-msg" id="permMsg">写真と動画の撮影のためにカメラを使用します。</p></div>
+        <div class="perm-actions"><button class="perm-btn deny" id="permDeny">拒否</button><button class="perm-btn allow" id="permAllow">許可</button></div>
       </div>
     </div>
 
     <div class="viewer" id="photoViewer">
-      <img id="viewerImg" alt="preview" />
+      <div class="viewer-stage" id="viewerStage"></div>
       <div style="display:flex;gap:12px;">
-        <button class="btn danger" onclick="deleteCurrentPhoto()">削除</button>
+        <button class="btn ghost" onclick="exportSingleBcamera()">.bcamera 書き出し</button>
+        <button class="btn danger" onclick="deleteCurrentMedia()">削除</button>
         <button class="btn ghost" onclick="closeViewer()">閉じる</button>
       </div>
     </div>
+
     <div class="toast" id="toast"></div>
-    <div class="home-bar-wrap" onclick="closeApps()"><div class="home-bar"></div></div>
+
+    <div class="galaxy-nav">
+      <button class="nav-btn" onclick="closeApps()" aria-label="戻る"><svg viewBox="0 0 24 24"><polygon points="17,5 7,12 17,19"/></svg></button>
+      <button class="nav-btn" onclick="goHome()" aria-label="ホーム"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
+      <button class="nav-btn" onclick="lockDevice()" aria-label="ロック"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/></svg></button>
+    </div>
   </div>
   <canvas id="canvas" style="display:none;"></canvas>
 
@@ -474,27 +641,27 @@
       { id: 'camera', name: 'カメラ', opts: [{ key:'notif', label:'通知' }, { key:'location', label:'位置情報' }, { key:'hd', label:'高画質保存' }] },
       { id: 'photos', name: '写真', opts: [{ key:'notif', label:'通知' }, { key:'sync', label:'端末内整理' }] },
       { id: 'calc', name: '電卓', opts: [{ key:'vib', label:'触覚フィードバック' }, { key:'sci', label:'小数桁拡張' }] },
-      { id: 'settings', name: '設定', opts: [{ key:'notif', label:'通知バッジ' }, { key:'autoLock', label:'自動ロック' }] }
+      { id: 'settings', name: '設定', opts: [{ key:'notif', label:'通知バッジ' }, { key:'autoLock', label:'自動ロック' }] },
+      { id: 'party', name: 'パーティー', opts: [{ key:'notif', label:'通知' }, { key:'sound', label:'お祝い演出' }] },
+      { id: 'paint', name: 'ペイント', opts: [{ key:'notif', label:'通知' }, { key:'smooth', label:'手ぶれ補正' }] },
+      { id: 'blast', name: 'ブロックブラスト', opts: [{ key:'notif', label:'通知' }, { key:'vib', label:'触覚フィードバック' }] }
     ];
-
     const state = {
       deviceName: localStorage.getItem('sougoos_name') || 'iPhone 12 mini',
       homeWall: Number(localStorage.getItem('sougoos_hwall') || 1),
       lockWall: Number(localStorage.getItem('sougoos_lwall') || 1),
       clockStyle: localStorage.getItem('sougoos_clock') || 'tall',
-      pinMode: Number(localStorage.getItem('sougoos_pin_mode') ?? 0), // 0:なし, 4, 6
+      pinMode: Number(localStorage.getItem('sougoos_pin_mode') ?? 0),
       pin4: localStorage.getItem('sougoos_pin_4') || '0000',
       pin6: localStorage.getItem('sougoos_pin_6') || '000000',
       pinInput: '',
-      appPrefs: JSON.parse(localStorage.getItem('sougoos_app_prefs') || '{"camera":{"notif":true,"location":false,"hd":true},"photos":{"notif":true,"sync":true},"calc":{"vib":true,"sci":false},"settings":{"notif":true,"autoLock":true}}')
+      appPrefs: JSON.parse(localStorage.getItem('sougoos_app_prefs') || '{"camera":{"notif":true,"location":false,"hd":true},"photos":{"notif":true,"sync":true},"calc":{"vib":true,"sci":false},"settings":{"notif":true,"autoLock":true},"party":{"notif":true,"sound":true},"paint":{"notif":true,"smooth":true},"blast":{"notif":true,"vib":true}}')
     };
-
     function applyAppearance() {
       document.getElementById('osShell').style.background = `var(--wall-${state.homeWall})`;
       document.getElementById('lockScreen').style.background = `var(--wall-${state.lockWall})`;
       document.getElementById('deviceNameInput').value = state.deviceName;
       document.getElementById('lockDeviceLabel').textContent = `${state.deviceName} · iPhone 12 mini`;
-
       ['homeTime', 'lockTime'].forEach(id => {
         const el = document.getElementById(id);
         el.classList.remove('tall', 'wide');
@@ -503,17 +670,15 @@
       });
       document.querySelectorAll('[data-clock]').forEach(b => b.classList.toggle('active', b.dataset.clock === state.clockStyle));
       document.querySelectorAll('[data-pin]').forEach(b => b.classList.toggle('active', Number(b.dataset.pin) === state.pinMode));
-
+      document.getElementById('pinSummary').textContent = state.pinMode === 0 ? 'なし ›' : `${state.pinMode}桁 ›`;
       const noPin = state.pinMode === 0;
       document.getElementById('lockUnlockGuide').textContent = noPin ? 'パスコードなし：下から上へスワイプすると開きます' : `${state.pinMode}桁パスコードが有効です`;
       document.getElementById('lockActionBtn').textContent = noPin ? '↑ スワイプで解除' : 'パスコードを入力';
       renderWallChips('homeWallRow', state.homeWall, n => { state.homeWall = n; localStorage.setItem('sougoos_hwall', n); applyAppearance(); });
       renderWallChips('lockWallRow', state.lockWall, n => { state.lockWall = n; localStorage.setItem('sougoos_lwall', n); applyAppearance(); });
     }
-
     function renderWallChips(targetId, active, onPick) {
-      const row = document.getElementById(targetId);
-      row.innerHTML = '';
+      const row = document.getElementById(targetId); row.innerHTML = '';
       [1, 2, 3].forEach(n => {
         const btn = document.createElement('button');
         btn.className = 'wall-chip' + (n === active ? ' active' : '');
@@ -522,38 +687,39 @@
         row.appendChild(btn);
       });
     }
-
-    function saveDeviceName() {
-      state.deviceName = document.getElementById('deviceNameInput').value.trim() || 'iPhone 12 mini';
-      localStorage.setItem('sougoos_name', state.deviceName);
-      applyAppearance();
-    }
+    function saveDeviceName() { state.deviceName = document.getElementById('deviceNameInput').value.trim() || 'iPhone 12 mini'; localStorage.setItem('sougoos_name', state.deviceName); applyAppearance(); }
     function setClockStyle(style) { state.clockStyle = style; localStorage.setItem('sougoos_clock', style); applyAppearance(); }
-    function setPinMode(mode) { state.pinMode = mode; localStorage.setItem('sougoos_pin_mode', String(mode)); state.pinInput = ''; applyAppearance(); }
-    function updatePin() {
-      const val = document.getElementById('newPinInput').value.trim();
-      const targetLen = state.pinMode === 6 ? 6 : 4;
-      if (!new RegExp(`^\\d{${targetLen}}$`).test(val)) { showToast(`${targetLen}桁の数字を入力してください`); return; }
-      if (targetLen === 6) { state.pin6 = val; localStorage.setItem('sougoos_pin_6', val); state.pinMode = 6; }
-      else { state.pin4 = val; localStorage.setItem('sougoos_pin_4', val); state.pinMode = 4; }
-      localStorage.setItem('sougoos_pin_mode', String(state.pinMode));
-      document.getElementById('newPinInput').value = '';
-      applyAppearance();
-      showToast('パスコードを更新しました');
-    }
-
-    // 設定内「アプリ」全一覧＆個別設定
     let settingsSub = 'main';
+    function openPasscodeSettings() {
+      settingsSub = 'pin';
+      document.getElementById('settingsTitle').textContent = 'パスコード';
+      document.getElementById('settingsMain').style.display = 'none';
+      document.getElementById('settingsAppsPanel').style.display = 'none';
+      document.getElementById('settingsPinPanel').style.display = 'block';
+      applyAppearance();
+    }
+    function setPinMode(mode) {
+      state.pinMode = mode; localStorage.setItem('sougoos_pin_mode', String(mode));
+      const inp = document.getElementById('newPinInput');
+      inp.maxLength = mode === 6 ? 6 : 4; inp.placeholder = mode === 0 ? 'なし' : `${mode}桁の数字`;
+      applyAppearance(); showToast(mode === 0 ? 'パスコードを「なし」にしました' : `パスコードを${mode}桁に設定しました`);
+    }
+    function saveNewPin() {
+      const mode = state.pinMode === 6 ? 6 : 4;
+      const val = document.getElementById('newPinInput').value.trim();
+      if (!new RegExp(`^\\d{${mode}}$`).test(val)) { showToast(`${mode}桁の数字を入力してください`); return; }
+      if (mode === 6) { state.pin6 = val; localStorage.setItem('sougoos_pin_6', val); }
+      else { state.pin4 = val; localStorage.setItem('sougoos_pin_4', val); }
+      document.getElementById('newPinInput').value = ''; applyAppearance(); showToast(`${mode}桁パスコードを保存しました`);
+    }
     function openAppSettingsList() {
       settingsSub = 'list';
       document.getElementById('settingsTitle').textContent = 'アプリ';
-      document.getElementById('settingsBackBtn').textContent = '戻る';
       document.getElementById('settingsMain').style.display = 'none';
+      document.getElementById('settingsPinPanel').style.display = 'none';
       const panel = document.getElementById('settingsAppsPanel');
       panel.style.display = 'block';
-      panel.innerHTML = '<div class="settings-group">' + APPS_META.map(a =>
-        `<div class="app-list-item" onclick="openAppDetail('${a.id}')"><span>${a.name}</span><span>›</span></div>`
-      ).join('') + '</div>';
+      panel.innerHTML = '<div class="settings-group">' + APPS_META.map(a => `<div class="app-list-item" onclick="openAppDetail('${a.id}')"><span>${a.name}</span><span>›</span></div>`).join('') + '</div>';
     }
     function openAppDetail(appId) {
       settingsSub = 'detail';
@@ -574,31 +740,25 @@
     function resetSettingsView() {
       settingsSub = 'main';
       document.getElementById('settingsTitle').textContent = '設定';
-      document.getElementById('settingsBackBtn').textContent = '閉じる';
       document.getElementById('settingsMain').style.display = 'block';
+      document.getElementById('settingsPinPanel').style.display = 'none';
       document.getElementById('settingsAppsPanel').style.display = 'none';
     }
-
-    // iPhone風 丸っこい権限ポップアップ（白背景・黒文字・許可/拒否）
+    function handleSettingsBack() {
+      if (settingsSub === 'detail') openAppSettingsList();
+      else if (settingsSub === 'list' || settingsSub === 'pin') resetSettingsView();
+      else closeApps();
+    }
     function requestPermission(title, msg) {
       return new Promise(resolve => {
         const backdrop = document.getElementById('permBackdrop');
-        document.getElementById('permTitle').textContent = title;
-        document.getElementById('permMsg').textContent = msg;
+        document.getElementById('permTitle').textContent = title; document.getElementById('permMsg').textContent = msg;
         backdrop.classList.add('open');
-        const deny = document.getElementById('permDeny');
-        const allow = document.getElementById('permAllow');
-        const done = ok => {
-          backdrop.classList.remove('open');
-          deny.onclick = null; allow.onclick = null;
-          resolve(ok);
-        };
-        deny.onclick = () => done(false);
-        allow.onclick = () => done(true);
+        const deny = document.getElementById('permDeny'), allow = document.getElementById('permAllow');
+        const done = ok => { backdrop.classList.remove('open'); deny.onclick = null; allow.onclick = null; resolve(ok); };
+        deny.onclick = () => done(false); allow.onclick = () => done(true);
       });
     }
-
-    // 時計
     function tick() {
       const d = new Date();
       const t = `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
@@ -608,8 +768,6 @@
       ['homeDate','lockDate'].forEach(id => document.getElementById(id).textContent = dt);
     }
     tick(); setInterval(tick, 15000);
-
-    // ロック＆下スワイプ解除
     const lockEl = document.getElementById('lockScreen');
     let touchStartY = null;
     lockEl.addEventListener('touchstart', e => { touchStartY = e.touches[0].clientY; }, { passive: true });
@@ -620,32 +778,16 @@
     }, { passive: true });
     lockEl.addEventListener('touchend', e => {
       if (touchStartY === null) return;
-      const dy = e.changedTouches[0].clientY - touchStartY;
-      lockEl.style.transform = '';
-      touchStartY = null;
+      const dy = e.changedTouches[0].clientY - touchStartY; lockEl.style.transform = ''; touchStartY = null;
       if (dy < -70) handleLockUnlock();
     });
-
-    function lockDevice() { stopCamera(); closeApps(); lockEl.classList.remove('unlocked'); }
-    function handleLockUnlock() {
-      if (state.pinMode === 0) { lockEl.classList.add('unlocked'); return; }
-      openPasscode();
-    }
-
-    // パスコード
-    function openPasscode() {
-      state.pinInput = ''; renderDots();
-      document.getElementById('passTitle').textContent = `${state.pinMode}桁のパスコードを入力`;
-      document.getElementById('passcodeScreen').classList.add('open');
-    }
+    function lockDevice() { stopCamera(); goHome(); lockEl.classList.remove('unlocked'); }
+    function handleLockUnlock() { if (state.pinMode === 0) { lockEl.classList.add('unlocked'); return; } openPasscode(); }
+    function openPasscode() { state.pinInput = ''; renderDots(); document.getElementById('passTitle').textContent = `${state.pinMode}桁のパスコードを入力`; document.getElementById('passcodeScreen').classList.add('open'); }
     function closePasscode() { state.pinInput = ''; document.getElementById('passcodeScreen').classList.remove('open'); }
     function renderDots() {
       const wrap = document.getElementById('passDots'); wrap.innerHTML = '';
-      for (let i = 0; i < state.pinMode; i++) {
-        const d = document.createElement('div');
-        d.className = 'dot' + (i < state.pinInput.length ? ' filled' : '');
-        wrap.appendChild(d);
-      }
+      for (let i = 0; i < state.pinMode; i++) { const d = document.createElement('div'); d.className = 'dot' + (i < state.pinInput.length ? ' filled' : ''); wrap.appendChild(d); }
     }
     const kp = document.getElementById('keypad');
     ['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(k => {
@@ -658,133 +800,297 @@
         const expected = state.pinMode === 6 ? state.pin6 : state.pin4;
         if (state.pinInput.length === state.pinMode) {
           if (state.pinInput === expected) { closePasscode(); lockEl.classList.add('unlocked'); }
-          else {
-            const dots = document.getElementById('passDots'); dots.classList.add('shake');
-            setTimeout(() => { dots.classList.remove('shake'); state.pinInput = ''; renderDots(); }, 300);
-          }
+          else { const dots = document.getElementById('passDots'); dots.classList.add('shake'); setTimeout(() => { dots.classList.remove('shake'); state.pinInput = ''; renderDots(); }, 300); }
         }
       };
       kp.appendChild(btn);
     });
-
     let torchOn = false;
-    function toggleTorch() {
-      torchOn = !torchOn;
-      document.getElementById('torchLayer').classList.toggle('on', torchOn);
-      document.getElementById('torchBtn').classList.toggle('active', torchOn);
+    function toggleTorch() { torchOn = !torchOn; document.getElementById('torchLayer').classList.toggle('on', torchOn); document.getElementById('torchBtn').classList.toggle('active', torchOn); }
+    function blobToDataUrl(blob) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(blob); }); }
+    function dataUrlToBlob(dataUrl) {
+      const [meta, b64] = dataUrl.split(',');
+      const mime = (meta.match(/data:(.*?);base64/) || [])[1] || 'application/octet-stream';
+      const bin = atob(b64); const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new Blob([arr], { type: mime });
     }
-
-    // IndexedDB 写真
-    let db, currentPhotoId = null;
-    const req = indexedDB.open('sougoos_photos_db', 1);
-    req.onupgradeneeded = e => e.target.result.createObjectStore('photos', { keyPath:'id', autoIncrement:true });
-    req.onsuccess = e => { db = e.target.result; renderPhotos(); };
-    function savePhoto(dataUrl) {
+    function encodeBcamera(type, payloadStr) {
+      return `BCAMERA1|${type}|${btoa(unescape(encodeURIComponent(JSON.stringify({ ext:'bcamera', os:'SOUGOOS 26.8.9', type, data:payloadStr }))))}`;
+    }
+    function decodeBcamera(raw) {
+      if (typeof raw !== 'string' || !raw.startsWith('BCAMERA1|')) return null;
+      return JSON.parse(decodeURIComponent(escape(atob(raw.split('|').slice(2).join('|')))));
+    }
+    let db, currentMedia = null;
+    const req = indexedDB.open('sougoos_media_db', 2);
+    req.onupgradeneeded = e => { const d = e.target.result; if (!d.objectStoreNames.contains('media')) d.createObjectStore('media', { keyPath:'id', autoIncrement:true }); };
+    req.onsuccess = e => { db = e.target.result; renderMedia(); };
+    async function saveMedia(type, data) {
       if (!db) return;
-      const tx = db.transaction('photos','readwrite');
-      tx.objectStore('photos').add({ dataUrl, createdAt:Date.now() });
-      tx.oncomplete = renderPhotos;
+      const payloadStr = (type === 'video' && data instanceof Blob) ? await blobToDataUrl(data) : data;
+      const tx = db.transaction('media','readwrite');
+      tx.objectStore('media').add({ type, ext:'bcamera', packet:encodeBcamera(type, payloadStr), createdAt:Date.now() });
+      tx.oncomplete = renderMedia;
     }
-    function renderPhotos() {
+    function renderMedia() {
       if (!db) return;
       const grid = document.getElementById('photoGrid'); grid.innerHTML = '';
-      db.transaction('photos','readonly').objectStore('photos').getAll().onsuccess = e => {
+      db.transaction('media','readonly').objectStore('media').getAll().onsuccess = e => {
         const items = e.target.result.reverse();
-        if (!items.length) { grid.innerHTML = '<p style="grid-column:span 3;opacity:.6;font-size:13px;">写真がありません。</p>'; return; }
-        items.forEach(p => {
-          const img = document.createElement('img'); img.src = p.dataUrl; img.className = 'photo-thumb';
-          img.onclick = () => { currentPhotoId = p.id; document.getElementById('viewerImg').src = p.dataUrl; document.getElementById('photoViewer').classList.add('open'); };
-          grid.appendChild(img);
+        if (!items.length) { grid.innerHTML = '<p style="grid-column:span 3;opacity:.6;font-size:13px;">.bcamera データがありません。</p>'; return; }
+        items.forEach(item => {
+          const decoded = decodeBcamera(item.packet); if (!decoded) return;
+          const tile = document.createElement('div'); tile.className = 'media-tile';
+          if (decoded.type === 'video') {
+            const url = URL.createObjectURL(dataUrlToBlob(decoded.data));
+            tile.innerHTML = `<video src="${url}" muted></video><span class="media-tag">.bcamera</span>`;
+            tile.onclick = () => openViewer({ id:item.id, type:'video', url });
+          } else {
+            tile.innerHTML = `<img src="${decoded.data}" alt="bcamera" /><span class="media-tag">.bcamera</span>`;
+            tile.onclick = () => openViewer({ id:item.id, type:'photo', src:decoded.data });
+          }
+          grid.appendChild(tile);
         });
       };
     }
-    function closeViewer() { document.getElementById('photoViewer').classList.remove('open'); }
-    function deleteCurrentPhoto() {
-      if (!db || currentPhotoId == null) return;
-      const tx = db.transaction('photos','readwrite');
-      tx.objectStore('photos').delete(currentPhotoId);
-      tx.oncomplete = () => { closeViewer(); renderPhotos(); };
+    function openViewer(item) {
+      currentMedia = item;
+      document.getElementById('viewerStage').innerHTML = item.type === 'video' ? `<video src="${item.url}" controls autoplay playsinline></video>` : `<img src="${item.src}" alt="preview" />`;
+      document.getElementById('photoViewer').classList.add('open');
+    }
+    function closeViewer() { document.getElementById('photoViewer').classList.remove('open'); document.getElementById('viewerStage').innerHTML = ''; }
+    function deleteCurrentMedia() {
+      if (!db || !currentMedia) return;
+      const tx = db.transaction('media','readwrite'); tx.objectStore('media').delete(currentMedia.id);
+      tx.oncomplete = () => { closeViewer(); renderMedia(); };
+    }
+    function exportSingleBcamera() {
+      if (!db || !currentMedia) return;
+      db.transaction('media','readonly').objectStore('media').get(currentMedia.id).onsuccess = e => {
+        const rec = e.target.result; if (!rec || !rec.packet) return;
+        const url = URL.createObjectURL(new Blob([rec.packet], { type:'application/octet-stream' }));
+        const a = document.createElement('a'); a.href = url; a.download = `capture-${rec.id}.bcamera`;
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('.bcamera を書き出しました');
+      };
+    }
+    function getAllMedia() { return new Promise(res => { if (!db) return res([]); const r = db.transaction('media','readonly').objectStore('media').getAll(); r.onsuccess = () => res(r.result || []); r.onerror = () => res([]); }); }
+    async function exportKdata() {
+      try {
+        const raw = await getAllMedia();
+        const payload = {
+          format:'SOUGOOS_KDATA', version:'26.8.9', device:'iPhone 12 mini', exportedAt:new Date().toISOString(),
+          settings:{ deviceName:state.deviceName, homeWall:state.homeWall, lockWall:state.lockWall, clockStyle:state.clockStyle, pinMode:state.pinMode, pin4:state.pin4, pin6:state.pin6, appPrefs:state.appPrefs },
+          media:raw.map(x => ({ type:x.type, packet:x.packet, createdAt:x.createdAt }))
+        };
+        const url = URL.createObjectURL(new Blob([JSON.stringify(payload)], { type:'application/octet-stream' }));
+        const a = document.createElement('a'); a.href = url; a.download = `sougoos-backup-${new Date().toISOString().slice(0,10).replace(/-/g,'')}.kdata`;
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('.kdata をダウンロードしました');
+      } catch { showToast('書き出しに失敗しました'); }
+    }
+    async function importKdata(event) {
+      const file = event.target.files && event.target.files[0]; event.target.value = ''; if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (parsed.format !== 'SOUGOOS_KDATA' || !parsed.settings) { showToast('非対応の .kdata です'); return; }
+        const s = parsed.settings;
+        Object.assign(state, { deviceName:s.deviceName||'iPhone 12 mini', homeWall:Number(s.homeWall)||1, lockWall:Number(s.lockWall)||1, clockStyle:s.clockStyle||'tall', pinMode:Number(s.pinMode)||0, pin4:s.pin4||'0000', pin6:s.pin6||'000000', appPrefs:s.appPrefs||state.appPrefs });
+        localStorage.setItem('sougoos_name', state.deviceName); localStorage.setItem('sougoos_hwall', String(state.homeWall)); localStorage.setItem('sougoos_lwall', String(state.lockWall)); localStorage.setItem('sougoos_clock', state.clockStyle); localStorage.setItem('sougoos_pin_mode', String(state.pinMode)); localStorage.setItem('sougoos_pin_4', state.pin4); localStorage.setItem('sougoos_pin_6', state.pin6); localStorage.setItem('sougoos_app_prefs', JSON.stringify(state.appPrefs));
+        if (db && Array.isArray(parsed.media)) {
+          const tx = db.transaction('media','readwrite'); const store = tx.objectStore('media'); store.clear();
+          parsed.media.forEach(m => { if (m.packet) store.add({ type:m.type||'photo', ext:'bcamera', packet:m.packet, createdAt:m.createdAt||Date.now() }); });
+          await new Promise(r => { tx.oncomplete = r; });
+        }
+        applyAppearance(); renderMedia(); showToast('.kdata から復元しました');
+      } catch { showToast('読み込みに失敗しました'); }
     }
 
-    // アプリ遷移
-    let stream = null;
+    // ペイント
+    const pCanvas = document.getElementById('paintCanvas'), pCtx = pCanvas.getContext('2d');
+    const COLORS = ['#111111','#ff3b30','#ff9f0a','#ffd60a','#30d158','#0a84ff','#bf5af2'];
+    let paintColor = COLORS[0], eraserOn = false, drawing = false, lastPt = null;
+    const swWrap = document.getElementById('paintSwatches');
+    COLORS.forEach((c, i) => {
+      const b = document.createElement('button'); b.className = 'swatch' + (i===0?' active':''); b.style.background = c;
+      b.onclick = () => { eraserOn = false; document.getElementById('eraserBtn').classList.remove('active'); paintColor = c; document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active')); b.classList.add('active'); };
+      swWrap.appendChild(b);
+    });
+    function initPaint() { pCtx.fillStyle = '#ffffff'; pCtx.fillRect(0,0,pCanvas.width,pCanvas.height); }
+    initPaint();
+    function toggleEraser() { eraserOn = !eraserOn; document.getElementById('eraserBtn').classList.toggle('active', eraserOn); }
+    function clearPaint() { initPaint(); }
+    function getPaintPos(e) {
+      const r = pCanvas.getBoundingClientRect();
+      const src = e.touches ? e.touches[0] : e;
+      return { x:(src.clientX - r.left) * (pCanvas.width / r.width), y:(src.clientY - r.top) * (pCanvas.height / r.height) };
+    }
+    pCanvas.addEventListener('pointerdown', e => { drawing = true; lastPt = getPaintPos(e); });
+    pCanvas.addEventListener('pointermove', e => {
+      if (!drawing) return;
+      const pt = getPaintPos(e);
+      pCtx.strokeStyle = eraserOn ? '#ffffff' : paintColor;
+      pCtx.lineWidth = Number(document.getElementById('paintSize').value);
+      pCtx.lineCap = 'round'; pCtx.lineJoin = 'round';
+      pCtx.beginPath(); pCtx.moveTo(lastPt.x, lastPt.y); pCtx.lineTo(pt.x, pt.y); pCtx.stroke();
+      lastPt = pt;
+    });
+    ['pointerup','pointercancel','pointerleave'].forEach(ev => pCanvas.addEventListener(ev, () => { drawing = false; lastPt = null; }));
+    function savePaintToBcamera() { saveMedia('photo', pCanvas.toDataURL('image/png')); showToast('ペイントを .bcamera で保存しました'); }
+
+    // ブロックブラスト風ゲーム（8x8・縦横ライン消去）
+    const SHAPES = [
+      { m:[[1]], c:'#ffd60a' },
+      { m:[[1,1]], c:'#0a84ff' },
+      { m:[[1],[1]], c:'#0a84ff' },
+      { m:[[1,1,1]], c:'#30d158' },
+      { m:[[1,1],[1,1]], c:'#ff375f' },
+      { m:[[1,0],[1,1]], c:'#bf5af2' },
+      { m:[[1,1,1],[0,1,0]], c:'#ff9f0a' }
+    ];
+    let bbGrid = [], bbTray = [], bbSelected = -1, bbScore = 0, bbBest = Number(localStorage.getItem('sougoos_bb_best') || 0);
+    function initBlast() {
+      bbGrid = Array.from({ length:8 }, () => Array(8).fill(''));
+      bbScore = 0; bbSelected = -1;
+      spawnBlastTray(); renderBlast();
+    }
+    function spawnBlastTray() {
+      bbTray = [0,1,2].map(() => ({ ...SHAPES[Math.floor(Math.random()*SHAPES.length)], used:false }));
+      bbSelected = bbTray.findIndex(p => !p.used);
+    }
+    function canPlace(shape, r, c) {
+      for (let i=0;i<shape.m.length;i++) for (let j=0;j<shape.m[i].length;j++) {
+        if (!shape.m[i][j]) continue;
+        const nr=r+i, nc=c+j;
+        if (nr<0||nr>=8||nc<0||nc>=8||bbGrid[nr][nc]) return false;
+      }
+      return true;
+    }
+    function placeBlast(r, c) {
+      const p = bbTray[bbSelected];
+      if (!p || p.used || !canPlace(p, r, c)) return;
+      let placed = 0;
+      for (let i=0;i<p.m.length;i++) for (let j=0;j<p.m[i].length;j++) {
+        if (p.m[i][j]) { bbGrid[r+i][c+j] = p.c; placed++; }
+      }
+      p.used = true; bbScore += placed;
+      const fullRows = [], fullCols = [];
+      for (let i=0;i<8;i++) { if (bbGrid[i].every(v=>v)) fullRows.push(i); }
+      for (let j=0;j<8;j++) { if (bbGrid.every(row=>row[j])) fullCols.push(j); }
+      fullRows.forEach(i => { for (let j=0;j<8;j++) bbGrid[i][j]=''; });
+      fullCols.forEach(j => { for (let i=0;i<8;i++) bbGrid[i][j]=''; });
+      const lines = fullRows.length + fullCols.length;
+      if (lines > 0) bbScore += lines * 10 * lines;
+      if (bbScore > bbBest) { bbBest = bbScore; localStorage.setItem('sougoos_bb_best', String(bbBest)); }
+      if (bbTray.every(x => x.used)) spawnBlastTray();
+      bbSelected = bbTray.findIndex(x => !x.used);
+      renderBlast();
+      const rem = bbTray.filter(x => !x.used);
+      const anyFit = rem.some(x => { for (let i=0;i<8;i++) for (let j=0;j<8;j++) if (canPlace(x,i,j)) return true; return false; });
+      if (rem.length && !anyFit) document.getElementById('bbMsg').textContent = 'ゲームオーバー！リセットで再開';
+    }
+    function renderBlast() {
+      document.getElementById('bbScore').textContent = String(bbScore);
+      document.getElementById('bbBest').textContent = String(bbBest);
+      const board = document.getElementById('bbBoard'); board.innerHTML = '';
+      for (let i=0;i<8;i++) for (let j=0;j<8;j++) {
+        const cell = document.createElement('div'); cell.className = 'bb-cell';
+        if (bbGrid[i][j]) cell.style.background = bbGrid[i][j];
+        cell.onclick = () => placeBlast(i, j);
+        board.appendChild(cell);
+      }
+      const tray = document.getElementById('bbTray'); tray.innerHTML = '';
+      bbTray.forEach((p, idx) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'bb-piece' + (p.used?' used':'') + (idx===bbSelected?' selected':'');
+        const mini = document.createElement('div'); mini.className = 'bb-mini';
+        mini.style.gridTemplateColumns = `repeat(${p.m[0].length}, 13px)`;
+        p.m.forEach(row => row.forEach(v => {
+          const d = document.createElement('div'); d.style.background = v ? p.c : 'transparent'; mini.appendChild(d);
+        }));
+        wrap.appendChild(mini);
+        wrap.onclick = () => { bbSelected = idx; renderBlast(); };
+        tray.appendChild(wrap);
+      });
+    }
+
+    let partyPaused = false, partyTimer = null;
+    function startPartySequence() {
+      clearTimeout(partyTimer);
+      const stage = document.getElementById('partyStage'), giftLayer = document.getElementById('giftLayer'), giftBox = document.getElementById('giftBox'), popup = document.getElementById('partyPopup'), flash = document.getElementById('partyFlash'), marquee = document.getElementById('partyMarquee');
+      stage.classList.remove('lit'); flash.classList.remove('burst'); giftLayer.classList.remove('done'); giftBox.classList.remove('open'); popup.classList.remove('open');
+      marquee.style.animationPlayState = 'paused';
+      requestAnimationFrame(() => giftBox.classList.add('open'));
+      partyTimer = setTimeout(() => popup.classList.add('open'), 520);
+    }
+    function closePartyPopup() {
+      const stage = document.getElementById('partyStage'), giftLayer = document.getElementById('giftLayer'), popup = document.getElementById('partyPopup'), flash = document.getElementById('partyFlash'), marquee = document.getElementById('partyMarquee');
+      popup.classList.remove('open'); giftLayer.classList.add('done'); stage.classList.add('lit'); flash.classList.add('burst');
+      partyPaused = false; marquee.style.animationPlayState = 'running';
+      setTimeout(() => flash.classList.remove('burst'), 60);
+    }
+    function togglePartyScroll() { partyPaused = !partyPaused; document.getElementById('partyMarquee').style.animationPlayState = partyPaused ? 'paused' : 'running'; }
+
+    let stream = null, recorder = null, recChunks = [], recTimerId = null, recSec = 0, camMode = 'photo', facing = 'user';
     async function openApp(name) {
       document.querySelectorAll('.app-window').forEach(w => w.classList.remove('open'));
       document.getElementById(`app-${name}`).classList.add('open');
       if (name === 'camera') {
-        const ok = await requestPermission('“カメラ”へのアクセスを求めています', '顔認証と写真撮影のためにカメラを使用します。');
-        if (!ok) { document.getElementById('faceStatus').textContent = 'カメラのアクセスが拒否されました'; return; }
+        const ok = await requestPermission('“カメラ”へのアクセスを求めています', '写真と動画の撮影のためにカメラを使用します。');
+        if (!ok) { document.getElementById('camStatus').textContent = 'カメラのアクセスが拒否されました'; return; }
         startCamera();
-      } else { stopCamera(); }
-      if (name === 'photos') renderPhotos();
+      } else stopCamera();
+      if (name === 'photos') renderMedia();
       if (name === 'settings') { resetSettingsView(); applyAppearance(); }
+      if (name === 'party') startPartySequence();
+      if (name === 'blast' && !bbTray.length) initBlast();
     }
-    function closeApps() {
-      if (document.getElementById('app-settings').classList.contains('open') && settingsSub !== 'main') {
-        if (settingsSub === 'detail') openAppSettingsList(); else resetSettingsView();
-        return;
-      }
+    function goHome() {
+      clearTimeout(partyTimer);
+      if (document.getElementById('app-settings').classList.contains('open')) resetSettingsView();
       stopCamera();
       document.querySelectorAll('.app-window').forEach(w => w.classList.remove('open'));
     }
-
-    // カメラ＆FaceID
+    function closeApps() { if (document.getElementById('app-settings').classList.contains('open') && settingsSub !== 'main') { handleSettingsBack(); return; } goHome(); }
+    function unlockToCamera() { lockEl.classList.add('unlocked'); openApp('camera'); }
     const video = document.getElementById('video'), canvas = document.getElementById('canvas');
     async function startCamera() {
+      stopCamera();
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:'user' }, audio:false });
-        video.srcObject = stream;
-        document.getElementById('faceStatus').textContent = '顔を枠内に合わせてください';
-      } catch { document.getElementById('faceStatus').textContent = 'HTTPS環境でカメラ権限を許可してください'; }
-    }
-    function stopCamera() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } }
-    function takePhoto() {
-      if (!stream) return;
-      canvas.width = video.videoWidth || 640; canvas.height = video.videoHeight || 480;
-      const ctx = canvas.getContext('2d'); ctx.save(); ctx.scale(-1,1);
-      ctx.drawImage(video, -canvas.width, 0, canvas.width, canvas.height); ctx.restore();
-      const q = state.appPrefs.camera?.hd ? 0.92 : 0.65;
-      savePhoto(canvas.toDataURL('image/jpeg', q));
-      showToast('写真を保存しました');
-    }
-    async function captureFaceVector() {
-      canvas.width = 64; canvas.height = 64;
-      const ctx = canvas.getContext('2d'); ctx.save(); ctx.scale(-1,1);
-      ctx.drawImage(video, -64, 0, 64, 64); ctx.restore();
-      if ('FaceDetector' in window) {
-        try { const faces = await new FaceDetector({ fastMode:true }).detect(canvas); if (!faces.length) return null; } catch {}
+        stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:facing }, audio:camMode === 'video' });
+        video.srcObject = stream; video.style.transform = facing === 'user' ? 'scaleX(-1)' : 'none';
+        document.getElementById('camStatus').textContent = camMode === 'photo' ? 'シャッターで写真撮影' : 'シャッターで動画録画';
+      } catch {
+        try { stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:facing }, audio:false }); video.srcObject = stream; document.getElementById('camStatus').textContent = '映像のみで起動中'; }
+        catch { document.getElementById('camStatus').textContent = 'HTTPS環境でカメラ権限を許可してください'; }
       }
-      const data = ctx.getImageData(8,8,48,48).data, vec = [];
-      for (let i = 0; i < data.length; i += 16) vec.push((data[i]*.3 + data[i+1]*.59 + data[i+2]*.11)/255);
-      return vec;
     }
-    function cosineSim(a,b) {
-      let d=0,na=0,nb=0;
-      for (let i=0;i<Math.min(a.length,b.length);i++){ d+=a[i]*b[i]; na+=a[i]*a[i]; nb+=b[i]*b[i]; }
-      return d/(Math.sqrt(na*nb)||1);
-    }
-    async function enrollFace() {
+    function stopCamera() { if (recorder && recorder.state === 'recording') recorder.stop(); clearInterval(recTimerId); if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } }
+    function toggleCamMode() { if (recorder && recorder.state === 'recording') return; camMode = camMode === 'photo' ? 'video' : 'photo'; document.getElementById('camModeLabel').textContent = camMode === 'photo' ? '写真' : '動画'; document.getElementById('modeToggleBtn').textContent = camMode === 'photo' ? '動画モード' : '写真モード'; startCamera(); }
+    function switchFacing() { if (recorder && recorder.state === 'recording') return; facing = facing === 'user' ? 'environment' : 'user'; startCamera(); }
+    function handleShutter() {
       if (!stream) return;
-      const vec = await captureFaceVector();
-      if (!vec) { document.getElementById('faceStatus').textContent = '顔を検出できません'; return; }
-      localStorage.setItem('sougoos_face_vec', JSON.stringify(vec));
-      document.getElementById('reticle').classList.add('ok');
-      document.getElementById('faceStatus').textContent = '顔データを登録しました';
+      if (camMode === 'photo') {
+        canvas.width = video.videoWidth || 640; canvas.height = video.videoHeight || 480;
+        const ctx = canvas.getContext('2d');
+        if (facing === 'user') { ctx.save(); ctx.scale(-1,1); ctx.drawImage(video, -canvas.width, 0, canvas.width, canvas.height); ctx.restore(); }
+        else ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        saveMedia('photo', canvas.toDataURL('image/jpeg', state.appPrefs.camera?.hd ? 0.92 : 0.65));
+        showToast('.bcamera として保存しました'); return;
+      }
+      if (!recorder || recorder.state !== 'recording') {
+        recChunks = []; recSec = 0; recorder = new MediaRecorder(stream);
+        recorder.ondataavailable = e => { if (e.data.size) recChunks.push(e.data); };
+        recorder.onstop = () => { saveMedia('video', new Blob(recChunks, { type: recorder.mimeType || 'video/webm' })); showToast('動画を .bcamera で保存しました'); };
+        recorder.start();
+        document.getElementById('shutterBtn').classList.add('recording'); document.getElementById('recBadge').classList.add('on');
+        recTimerId = setInterval(() => { recSec++; document.getElementById('recTimer').textContent = `${String(Math.floor(recSec/60)).padStart(2,'0')}:${String(recSec%60).padStart(2,'0')}`; }, 1000);
+      } else {
+        recorder.stop(); clearInterval(recTimerId);
+        document.getElementById('shutterBtn').classList.remove('recording'); document.getElementById('recBadge').classList.remove('on');
+      }
     }
-    async function verifyFace(isTest=false) {
-      const saved = JSON.parse(localStorage.getItem('sougoos_face_vec') || 'null');
-      if (!saved) { document.getElementById('faceStatus').textContent = '先に顔を登録してください'; return false; }
-      const vec = await captureFaceVector();
-      if (!vec) { document.getElementById('faceStatus').textContent = '顔を検出できません'; return false; }
-      const ok = cosineSim(saved, vec) > 0.92;
-      document.getElementById('reticle').classList.toggle('ok', ok);
-      document.getElementById('faceStatus').textContent = ok ? '認証成功' : '認証失敗';
-      if (ok && !isTest) { stopCamera(); lockEl.classList.add('unlocked'); }
-      return ok;
-    }
-    function unlockByFace() { lockEl.classList.add('unlocked'); openApp('camera'); setTimeout(() => verifyFace(false), 900); }
-
-    // 電卓
     let expr = '';
     const disp = document.getElementById('calcDisp'), cGrid = document.getElementById('calcGrid');
     ['C','±','%','÷','7','8','9','×','4','5','6','-','1','2','3','+','0','.','='].forEach(k => {
@@ -793,27 +1099,16 @@
       if (k === '0') b.style.gridColumn = 'span 2';
       b.onclick = () => {
         if (k === 'C') { expr=''; disp.textContent='0'; return; }
-        if (k === '=') {
-          try {
-            const safe = expr.replace(/×/g,'*').replace(/÷/g,'/');
-            if (!/^[0-9+\-*/().\s]+$/.test(safe)) return;
-            expr = String(Function(`"use strict";return (${safe})`)()); disp.textContent = expr;
-          } catch { disp.textContent='Err'; expr=''; }
-          return;
-        }
+        if (k === '=') { try { const s = expr.replace(/×/g,'*').replace(/÷/g,'/'); if (!/^[0-9+\-*/().\s]+$/.test(s)) return; expr = String(Function(`"use strict";return (${s})`)()); disp.textContent = expr; } catch { disp.textContent='Err'; expr=''; } return; }
         if (k === '±') { expr = expr.startsWith('-') ? expr.slice(1) : '-'+expr; disp.textContent = expr || '0'; return; }
         if (k === '%') { expr = String((parseFloat(expr)||0)/100); disp.textContent = expr; return; }
         expr += k; disp.textContent = expr;
       };
       cGrid.appendChild(b);
     });
-
-    function showToast(msg) {
-      const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
-      clearTimeout(showToast._timer); showToast._timer = setTimeout(() => t.classList.remove('show'), 1800);
-    }
-
+    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(showToast._t); showToast._t = setTimeout(() => t.classList.remove('show'), 1800); }
     applyAppearance();
+    initBlast();
   </script>
 </body>
 </html>
